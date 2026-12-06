@@ -19,7 +19,31 @@ The forecaster was fitted offline on the 12 public practice snapshots, whose tru
 
 ## Practice results
 
-On the 12 public practice snapshots (bar 0.4 each), the program passes 7 and averages a score of 0.46, including perfect 1.0 scores on two of the three weeks where nothing broke out (empty list, as required). Leave-one-snapshot-out cross-validation during development gave the same average (0.457), so the fitted weights are not just memorising the practice weeks. The known-wrong baselines the rules describe — ranking by last-day visits, or by total visits — fail by design; this entry instead models the 30-day gain itself, which is the quantity the grading actually measures.
+The fit was re-derived from the practice snapshots for this build: an
+independent re-fit of the gain regression reproduced the fitted
+coefficients to full precision, and the week-level model was re-fitted
+with a ridge of 0.5 on its four terms, the variant that scored best
+under leave-one-snapshot-out cross-validation (LOO mean 0.466, against
+0.451 for the unregularised fit).
+
+Verified with the kit's own checker on the 12 public practice snapshots
+(bar 0.4 each), the program passes 7 and averages 0.464:
+
+| snapshot | score | snapshot | score |
+|---|---|---|---|
+| p01 | 0.000 | p07 | 0.498 |
+| p02 | 0.339 | p08 | 0.592 |
+| p03 | 0.765 | p09 | 0.464 |
+| p04 | 0.393 | p10 | 0.000 |
+| p05 | 0.413 | p11 | 1.000 |
+| p06 | 0.106 | p12 | 1.000 |
+
+The two perfect scores are weeks where nothing broke out, answered with
+an empty list as required. Repeat runs over the same snapshots write
+byte-identical outputs. The known-wrong baselines the rules describe —
+ranking by last-day visits, or by total visits — fail by design; this
+entry instead models the 30-day gain itself, which is the quantity the
+grading actually measures.
 
 ## Running it
 
